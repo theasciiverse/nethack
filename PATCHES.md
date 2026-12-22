@@ -73,17 +73,29 @@ Upstream changes are guarded by `#ifdef AV_PATHS`, defined only by
 - `.github/workflows/release.yml`: builds all of it on a tag `v5.0.0-av.<n>`.
 - `.gitignore`: `out/` and `dist/`.
 
+## Windows (x64 and ARM64, since v5.0.0-av.3)
+
+- Upstream's own Windows console port (`sys/windows`, the tty interface
+  on the Win32 console), built with upstream's `sys/windows/GNUmakefile`
+  in MSYS2: UCRT64 with gcc on `windows-2025` for x64, CLANGARM64 with
+  clang on `windows-11-arm` for ARM64 (`asciiverse/build-windows.sh`).
+  No NetHackW (the GUI), no curses, Lua linked in, data in one `nhdat`
+  file. Archives are `nethack-<target>.zip` with `nethack.exe` at the top.
+  Saves, bones and the record go to the per-user folders upstream's
+  Windows port uses.
+- `src/pline.c`: includes `<process.h>` on Windows for `_spawnv()` (the
+  message handler); MinGW's headers do not declare it otherwise.
+- Make variables, not changes to the makefile: `NHV` is passed because
+  the GNUmakefile sets it twice (the second time to an old `370`), which
+  named the data file `nhdat370` in one rule and `nhdat500` in another;
+  the compiler, `SKIP_NETHACKW=Y`, `USE_LUADLL=N`, `DEBUGINFO=N` and
+  `INTERNET_AVAILABLE=N` (the script fetches and checks Lua itself).
+
 ## Not built
 
 - `recover`: not needed with `SELF_RECOVER`; the game restores an
   interrupted game itself.
 - The X11, Qt and Windows GUI interfaces, sound libraries, `sfctool`.
-- Windows: upstream supports a Windows console build (`sys/windows`,
-  `consoletty.c`; `GNUmakefile` under MSYS2/MinGW, see
-  `sys/windows/build-msys2.txt`, or Visual Studio). It keeps its writable
-  files in per-user folders already (see `PORTABLE_DEVICE_PATHS` in
-  `sys/unix/sysconf`). A MinGW job in the release workflow building
-  `nethack.exe` with the tty port is what it would take; not tried yet.
 
 ## Known upstream quirk
 
