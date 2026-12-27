@@ -1,11 +1,12 @@
 # Changes from upstream
 
-This is the Asciiverse packaging of NetHack 5.0.0 by the NetHack DevTeam,
-released 2026-05-02, under the NetHack General Public License
+This is the Asciiverse packaging of NetHack 5.0.1 by the NetHack DevTeam,
+released 2026-12-23, under the NetHack General Public License
 (`dat/license`, SPDX `NGPL`). The `asciiverse` branch starts at upstream's
 tag `NetHack-5.0.0_Released` (commit `16ff591`) from
 [NetHack/NetHack](https://github.com/NetHack/NetHack), the `upstream`
-remote. Everything after it is ours.
+remote, with `NetHack-5.0.1_Release` (commit `08eef34`) merged in on
+2026-12-27. Everything else is ours. Saves from 5.0.0 load in 5.0.1.
 
 ## Where the files go
 
@@ -57,11 +58,9 @@ Upstream changes are guarded by `#ifdef AV_PATHS`, defined only by
   conflicting types.
 - `asciiverse/build.sh`: fully static Linux in Alpine (musl, ncursesw and
   zlib linked in), macOS per architecture (`CC_ARCH`, system ncurses and
-  zlib). Lua 5.4.8, which NetHack 5 runs its levels in, is fetched from
-  lua.org, checked against upstream's `submodules/CHKSUMS` (the build stops
-  on a mismatch) and linked in statically as `lib/lua/liblua-5.4.8.a`, as
-  upstream's `make fetch-lua` does (curl retries, lua.org sometimes
-  drops the connection). Leaves the install in `out/`. The
+  zlib). Lua 5.4.8, which NetHack 5 runs its levels in, is built from
+  the copy upstream ships in `nhlua/` since 5.0.1 and linked in
+  statically; nothing is downloaded. Leaves the install in `out/`. The
   Guidebook is not rebuilt (it needs nroff); the archive ships upstream's
   `doc/Guidebook.txt`.
 - `asciiverse/nfpm.yaml`: .deb, .rpm, .apk and Arch packages:
@@ -70,7 +69,7 @@ Upstream changes are guarded by `#ifdef AV_PATHS`, defined only by
 - `asciiverse/record-preview.py`: records `asciiverse/nethack.cast`, a
   Valkyrie exploring by breadth-first search over the screen (pyte), best
   of several takes.
-- `.github/workflows/release.yml`: builds all of it on a tag `v5.0.0-av.<n>`.
+- `.github/workflows/release.yml`: builds all of it on a tag `v5.0.1-av.<n>`.
 - `.gitignore`: `out/` and `dist/`.
 
 ## Windows (x64 and ARM64, since v5.0.0-av.3)
@@ -85,11 +84,10 @@ Upstream changes are guarded by `#ifdef AV_PATHS`, defined only by
   Windows port uses.
 - `src/pline.c`: includes `<process.h>` on Windows for `_spawnv()` (the
   message handler); MinGW's headers do not declare it otherwise.
-- Make variables, not changes to the makefile: `NHV` is passed because
-  the GNUmakefile sets it twice (the second time to an old `370`), which
-  named the data file `nhdat370` in one rule and `nhdat500` in another;
+- Make variables, not changes to the makefile: `NHV`, the version
+  digits in the data file's name, is passed from `NETHACK_VERSION`;
   the compiler, `SKIP_NETHACKW=Y`, `USE_LUADLL=N`, `DEBUGINFO=N` and
-  `INTERNET_AVAILABLE=N` (the script fetches and checks Lua itself).
+  `INTERNET_AVAILABLE=N` (no PDCurses download; Lua is in the tree).
 
 ## Not built
 

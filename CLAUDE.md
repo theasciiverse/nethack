@@ -6,8 +6,9 @@ as system packages. Not our code: keep changes small, guard them with
 
 - Remotes: `upstream` is github.com/NetHack/NetHack, `origin` is
   github.com/theasciiverse/nethack.
-- Branch `asciiverse` = tag `NetHack-5.0.0_Released` plus our commits.
-- Release: tag `v5.0.0-av.<n>` and push it.
+- Branch `asciiverse` = tag `NetHack-5.0.0_Released` plus our commits, with
+  `NetHack-5.0.1_Release` merged in (merge new releases, never rebase).
+- Release: tag `v5.0.1-av.<n>` and push it.
 - Local static build: `docker run --rm -v "$PWD":/src -w /src alpine:3.22
   sh asciiverse/build.sh`; the install lands in `out/` (owned by root, so
   chown it afterwards). Generated Makefiles and objects are gitignored.
